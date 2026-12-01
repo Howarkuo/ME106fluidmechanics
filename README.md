@@ -963,11 +963,11 @@ $$
 
 The $x$- and $y$-components vanish, leaving only the component perpendicular to the flow plane.
 
+
 $$
 \boxed{
 \boldsymbol{\omega}
-=
-\underbrace{\left(\frac{\partial v}{\partial x}
+=\underbrace{\left(\frac{\partial v}{\partial x}
 -\frac{\partial u}{\partial y}\right)}_{\omega_z}
 \mathbf{e}_z.
 }
@@ -981,10 +981,8 @@ For corner flow with velocity potential $\phi$, the velocity components are $u=\
 
 $$
 \omega_z
-=
-\frac{\partial}{\partial x}\left(\frac{\partial\phi}{\partial y}\right)
--
-\frac{\partial}{\partial y}\left(\frac{\partial\phi}{\partial x}\right)
+=\frac{\partial}{\partial x}\left(\frac{\partial\phi}{\partial y}\right)
+-\frac{\partial}{\partial y}\left(\frac{\partial\phi}{\partial x}\right)
 =0.
 $$
 
