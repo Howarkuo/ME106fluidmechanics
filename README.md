@@ -883,10 +883,10 @@ Let $\mathbf{V}=u\mathbf{e}_x+v\mathbf{e}_y+w\mathbf{e}_z$, where $u$, $v$, and 
 
 ## 1. Write the gradient operator in Cartesian coordinates
 
+
 $$
 \nabla
-=
-\mathbf{e}_x\frac{\partial}{\partial x}
+=\mathbf{e}_x\frac{\partial}{\partial x}
 +\mathbf{e}_y\frac{\partial}{\partial y}
 +\mathbf{e}_z\frac{\partial}{\partial z}.
 $$
@@ -895,8 +895,7 @@ In $\nabla\times\mathbf{V}$, each derivative acts on the velocity field. Distrib
 
 $$
 \nabla\times\mathbf{V}
-=
-\mathbf{e}_x\times\frac{\partial\mathbf{V}}{\partial x}
+=\mathbf{e}_x\times\frac{\partial\mathbf{V}}{\partial x}
 +\mathbf{e}_y\times\frac{\partial\mathbf{V}}{\partial y}
 +\mathbf{e}_z\times\frac{\partial\mathbf{V}}{\partial z}.
 $$
