@@ -877,6 +877,120 @@ Here $\rho$ is density, $p$ is pressure, $\mu$ is dynamic viscosity, $\nu=\mu/\r
 Here, subscripts indicate partial derivatives, e.g.,
 $f_x=\partial f/\partial x$ and $w_y=\partial w/\partial y$.
 
+# Derive the Cartesian Curl from Scratch
+
+Let $\mathbf{V}=u\mathbf{e}_x+v\mathbf{e}_y+w\mathbf{e}_z$, where $u$, $v$, and $w$ are the velocity components. In a fixed, right-handed Cartesian coordinate system, $\mathbf{e}_x$, $\mathbf{e}_y$, and $\mathbf{e}_z$ are constant unit vectors along the three axes.
+
+## 1. Write the gradient operator in Cartesian coordinates
+
+$$
+\nabla
+=
+\mathbf{e}_x\frac{\partial}{\partial x}
++\mathbf{e}_y\frac{\partial}{\partial y}
++\mathbf{e}_z\frac{\partial}{\partial z}.
+$$
+
+In $\nabla\times\mathbf{V}$, each derivative acts on the velocity field. Distributing the cross product gives
+
+$$
+\nabla\times\mathbf{V}
+=
+\mathbf{e}_x\times\frac{\partial\mathbf{V}}{\partial x}
++\mathbf{e}_y\times\frac{\partial\mathbf{V}}{\partial y}
++\mathbf{e}_z\times\frac{\partial\mathbf{V}}{\partial z}.
+$$
+
+The Cartesian unit vectors are constant, so the derivatives act only on $u$, $v$, and $w$.
+
+## 2. Apply the right-hand rule
+
+The cyclic cross products are
+
+$$
+\mathbf{e}_x\times\mathbf{e}_y=\mathbf{e}_z,
+\qquad
+\mathbf{e}_y\times\mathbf{e}_z=\mathbf{e}_x,
+\qquad
+\mathbf{e}_z\times\mathbf{e}_x=\mathbf{e}_y.
+$$
+
+Reversing the order flips the sign. The cross product of a vector with itself is zero. Expanding the $x$-derivative term gives
+
+$$
+\begin{aligned}
+\mathbf{e}_x\times\frac{\partial\mathbf{V}}{\partial x}
+&=
+\frac{\partial u}{\partial x}
+\underbrace{(\mathbf{e}_x\times\mathbf{e}_x)}_{0}
++\frac{\partial v}{\partial x}
+\underbrace{(\mathbf{e}_x\times\mathbf{e}_y)}_{\mathbf{e}_z}
++\frac{\partial w}{\partial x}
+\underbrace{(\mathbf{e}_x\times\mathbf{e}_z)}_{-\mathbf{e}_y}\\
+&=
+\frac{\partial v}{\partial x}\mathbf{e}_z
+-\frac{\partial w}{\partial x}\mathbf{e}_y.
+\end{aligned}
+$$
+
+Applying the same rules to all three derivative directions gives
+
+| Derivative term | Surviving contributions |
+| --- | --- |
+| $\mathbf{e}_x\times\dfrac{\partial\mathbf{V}}{\partial x}$ | $\dfrac{\partial v}{\partial x}\mathbf{e}_z-\dfrac{\partial w}{\partial x}\mathbf{e}_y$ |
+| $\mathbf{e}_y\times\dfrac{\partial\mathbf{V}}{\partial y}$ | $-\dfrac{\partial u}{\partial y}\mathbf{e}_z+\dfrac{\partial w}{\partial y}\mathbf{e}_x$ |
+| $\mathbf{e}_z\times\dfrac{\partial\mathbf{V}}{\partial z}$ | $\dfrac{\partial u}{\partial z}\mathbf{e}_y-\dfrac{\partial v}{\partial z}\mathbf{e}_x$ |
+
+## 3. Collect terms by Cartesian direction
+
+The **vorticity vector** $\boldsymbol{\omega}$ is the curl of the velocity field. Grouping terms by their unit vectors gives
+
+$$
+\boxed{
+\begin{aligned}
+\boldsymbol{\omega}=\nabla\times\mathbf{V}
+={}&
+\left(\frac{\partial w}{\partial y}-\frac{\partial v}{\partial z}\right)\mathbf{e}_x\\
+&+\left(\frac{\partial u}{\partial z}-\frac{\partial w}{\partial x}\right)\mathbf{e}_y\\
+&+\left(\frac{\partial v}{\partial x}-\frac{\partial u}{\partial y}\right)\mathbf{e}_z.
+\end{aligned}
+}
+$$
+
+## 4. Apply the two-dimensional assumptions from part 1(b)
+
+- **$w=0$ everywhere**, so $\partial w/\partial x=\partial w/\partial y=0$.
+- **$u$ and $v$ are independent of $z$**, so $\partial u/\partial z=\partial v/\partial z=0$.
+
+The $x$- and $y$-components vanish, leaving only the component perpendicular to the flow plane.
+
+$$
+\boxed{
+\boldsymbol{\omega}
+=
+\underbrace{\left(\frac{\partial v}{\partial x}
+-\frac{\partial u}{\partial y}\right)}_{\omega_z}
+\mathbf{e}_z.
+}
+$$
+
+The positive sign on $\partial v/\partial x$ comes from $\mathbf{e}_x\times\mathbf{e}_y=+\mathbf{e}_z$. The negative sign on $\partial u/\partial y$ comes from $\mathbf{e}_y\times\mathbf{e}_x=-\mathbf{e}_z$.
+
+### Corner flow in the wedge
+
+For corner flow with velocity potential $\phi$, the velocity components are $u=\partial\phi/\partial x$ and $v=\partial\phi/\partial y$. Substituting gives
+
+$$
+\omega_z
+=
+\frac{\partial}{\partial x}\left(\frac{\partial\phi}{\partial y}\right)
+-
+\frac{\partial}{\partial y}\left(\frac{\partial\phi}{\partial x}\right)
+=0.
+$$
+
+The two mixed partial derivatives are equal because $\phi$ has continuous second derivatives in the wedge interior. Thus $\boldsymbol{\omega}=\mathbf{0}$ there, and the corner flow is irrotational.
+
 ### Useful physical laws
 
 - **Fourier's law:** $\mathbf q=-k\nabla T$ (heat conducts down the temperature gradient).
