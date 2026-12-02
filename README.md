@@ -988,6 +988,79 @@ $$
 
 The two mixed partial derivatives are equal because $\phi$ has continuous second derivatives in the wedge interior. Thus $\boldsymbol{\omega}=\mathbf{0}$ there, and the corner flow is irrotational.
 
+## 1(b) Vorticity in polar coordinates from the basic definition of curl
+
+**The normal component of curl measures local circulation per unit area.** For flow in the $x$-$y$ plane, a loop in that plane gives the vorticity component $\omega_z$. Counterclockwise circulation is positive when viewed from $+z$.
+
+$$
+\boxed{
+\omega_z
+=\lim_{\Delta A\to0}
+\frac{\displaystyle\oint_{\partial A}\mathbf{V}\cdot d\boldsymbol{\ell}}
+{\Delta A}
+}
+$$
+
+The dot product selects the velocity component tangent to each edge. Motion along the direction of travel contributes positively, and motion against it contributes negatively.
+
+### 1. Walk around a small wedge
+
+Write the planar velocity as $\mathbf{V}=u_r\mathbf{e}_r+u_\theta\mathbf{e}_\theta$. At a point with $r>0$, take a wedge between radii $r$ and $r+\Delta r$ and angles $\theta$ and $\theta+\Delta\theta$. Walk counterclockwise, starting outward along the lower radial edge. Use $\rho$ and $\alpha$ as the integration variables for radius and angle.
+
+| Edge | Direction of travel | Leading-order circulation | Exact circulation |
+| --- | --- | --- | --- |
+| Lower radial edge | Outward, $+\mathbf{e}_r$ | $+u_r(r,\theta)\,\Delta r$ | $+\int_r^{r+\Delta r}u_r(\rho,\theta)\,d\rho$ |
+| Outer arc | Increasing angle, $+\mathbf{e}_\theta$ | $+(r+\Delta r)u_\theta(r+\Delta r,\theta)\,\Delta\theta$ | $+\int_\theta^{\theta+\Delta\theta}(r+\Delta r)u_\theta(r+\Delta r,\alpha)\,d\alpha$ |
+| Upper radial edge | Inward, $-\mathbf{e}_r$ | $-u_r(r,\theta+\Delta\theta)\,\Delta r$ | $-\int_r^{r+\Delta r}u_r(\rho,\theta+\Delta\theta)\,d\rho$ |
+| Inner arc | Decreasing angle, $-\mathbf{e}_\theta$ | $-r\,u_\theta(r,\theta)\,\Delta\theta$ | $-\int_\theta^{\theta+\Delta\theta}r\,u_\theta(r,\alpha)\,d\alpha$ |
+
+A radial displacement has length element $d\rho$. An arc at radius $\rho$ has length element $\rho\,d\alpha$. **This arc length is why the circulation involves $ru_\theta$.**
+
+### 2. Pair the opposite edges and divide by area
+
+The arcs contribute the outer value minus the inner value of $\rho u_\theta$. The radial edges contribute the lower value minus the upper value of $u_r$. Applying the fundamental theorem of calculus to each pair gives the exact circulation
+
+$$
+\oint_{\partial A}\mathbf{V}\cdot d\boldsymbol{\ell}
+=\int_\theta^{\theta+\Delta\theta}\int_r^{r+\Delta r}
+\left[
+\frac{\partial(\rho u_\theta)}{\partial\rho}
+-\frac{\partial u_r}{\partial\alpha}
+\right]\,d\rho\,d\alpha.
+$$
+
+The wedge area is
+
+$$
+\Delta A
+=\frac{(r+\Delta r)^2-r^2}{2}\,\Delta\theta
+=\left(r+\frac{\Delta r}{2}\right)\Delta r\,\Delta\theta.
+$$
+
+To see how the two difference quotients arise, pair the leading-order terms and divide by $r\,\Delta r\,\Delta\theta$, the leading-order wedge area. In the exact circulation, each paired difference quotient is averaged along the other coordinate. For a continuously differentiable velocity field, these averages and the corresponding pointwise quotients have the same limits as the wedge shrinks. The exact area factor $r+\Delta r/2$ also tends to $r$.
+
+$$
+\begin{aligned}
+\omega_z&=\lim_{\Delta r,\Delta\theta\to0}
+\frac{1}{r}
+\left[
+\frac{(r+\Delta r)u_\theta(r+\Delta r,\theta)-r\,u_\theta(r,\theta)}
+{\Delta r}
+-\frac{u_r(r,\theta+\Delta\theta)-u_r(r,\theta)}
+{\Delta\theta}
+\right]\\[2mm]
+&=
+\boxed{
+\frac{1}{r}\left[
+\frac{\partial(ru_\theta)}{\partial r}
+-\frac{\partial u_r}{\partial\theta}
+\right]
+}
+.
+\end{aligned}
+$$
+
+
 ### Useful physical laws
 
 - **Fourier's law:** $\mathbf q=-k\nabla T$ (heat conducts down the temperature gradient).
