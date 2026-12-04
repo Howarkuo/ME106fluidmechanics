@@ -1773,6 +1773,9 @@ $$\boxed{w_{\max} = w(0) = \frac{\rho gh^2}{2\mu}}$$
 > **Note:** Unlike Problem 3 (falling film on an inclined plane), both boundaries here are solid walls with no-slip conditions. Therefore, the maximum velocity occurs in the middle of the channel rather than at a free surface.
 
 # ME 106 — Case 1: Flow Rate from a Velocity Potential
+<img width="602" height="796" alt="Screenshot 2026-12-04 at 12 21 21 PM" src="https://github.com/user-attachments/assets/779714ca-08eb-4ae1-9457-3fa2d071435a" />
+![flux-flowrate](flux-flowrate.png)
+
 
 Given the velocity potential for steady two-dimensional corner flow,
 
@@ -1927,6 +1930,8 @@ $$
 ---
 
 ## Case 2 — Gravity-driven oil film on a vertical rod
+<img width="1064" height="1304" alt="image" src="https://github.com/user-attachments/assets/a8233918-800b-428e-ae88-dd2922c42883" />
+
 
 A stationary rod of radius $r_i$ is coated with a uniform oil film of outer radius $r_o>r_i$. The $z$ axis points downward, so $\mathbf g=g\mathbf e_z$. The oil is Newtonian with constant density $\rho$, dynamic viscosity $\mu$, and kinematic viscosity $\nu=\mu/\rho$. The surrounding air is at constant atmospheric pressure and exerts negligible tangential shear.
 
@@ -1961,6 +1966,8 @@ $$
 Therefore $\partial u_z/\partial z=0$ and $\boxed{\mathbf u=u_z(r)\mathbf e_z}$. A parcel moves downward at fixed $r$. At any given radius, its speed is the same at each height, while neighboring parcels at different radii can have different speeds.
 
 ### (c) Reduce the cylindrical Navier–Stokes equations
+<img width="1332" height="1558" alt="image" src="https://github.com/user-attachments/assets/d98d578d-28bd-49ce-b100-a0f7942967eb" />
+
 
 For a scalar component $f(r,\theta,z)$, define the cylindrical scalar Laplacian
 
