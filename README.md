@@ -1772,3 +1772,462 @@ $$\boxed{w_{\max} = w(0) = \frac{\rho gh^2}{2\mu}}$$
 
 > **Note:** Unlike Problem 3 (falling film on an inclined plane), both boundaries here are solid walls with no-slip conditions. Therefore, the maximum velocity occurs in the middle of the channel rather than at a free surface.
 
+# ME 106 — Case 1: Flow Rate from a Velocity Potential
+
+Given the velocity potential for steady two-dimensional corner flow,
+
+$$
+\phi(r,\theta)=r^n\cos(n\theta),
+\qquad n=\frac{\pi}{\alpha}>1,
+\qquad 0\leq\theta\leq\alpha,
+$$
+
+find the signed volumetric flow rate **per unit depth** across $CD$. Take $C=(R,\theta_0)$ and $D=(2R,\theta_0)$, with $R>0$. Traverse the segment from $C$ to $D$ and count flow toward the right of that directed segment as positive. Keep $\theta_0$ symbolic so the result applies to any radial cut in the wedge.
+
+## 1. Take the polar gradient to find the velocity
+
+A displacement in polar coordinates is $d\mathbf{x}=\hat{\mathbf e}_r\,dr+\hat{\mathbf e}_\theta\,r\,d\theta$. Since $d\phi=\nabla\phi\cdot d\mathbf{x}$, the angular component of the gradient carries a factor of $1/r$.
+
+$$
+\begin{aligned}
+\mathbf V &= \nabla\phi = v_r\hat{\mathbf e}_r+v_\theta\hat{\mathbf e}_\theta,\\
+v_r &= \frac{\partial\phi}{\partial r}
+     = n r^{n-1}\cos(n\theta),\\
+v_\theta &= \frac{1}{r}\frac{\partial\phi}{\partial\theta}
+          = -n r^{n-1}\sin(n\theta).
+\end{aligned}
+$$
+
+The speed is $|\mathbf V|=n r^{n-1}$. It is positive for $r>0$ and tends to zero at the corner because $n>1$. The corner $O$ is therefore the stagnation point, with velocity defined there by its limit.
+
+## 2. Compute the curl to check irrotationality
+
+Only the out-of-plane component can be nonzero. For $r>0$,
+
+$$
+\begin{aligned}
+(\nabla\times\mathbf V)_z
+&=\frac{1}{r}\left[
+\frac{\partial(rv_\theta)}{\partial r}
+-\frac{\partial v_r}{\partial\theta}
+\right]\\
+&=\frac{1}{r}\left[
+-n^2r^{n-1}\sin(n\theta)
+-\big(-n^2r^{n-1}\sin(n\theta)\big)
+\right]\\
+&=0.
+\end{aligned}
+$$
+
+The flow is irrotational, as expected from $\nabla\times\nabla\phi=\mathbf 0$.
+
+## 3. Compute the divergence to check incompressibility
+
+The divergence gives the volumetric dilation rate. For $r>0$,
+
+$$
+\begin{aligned}
+\nabla\cdot\mathbf V
+&=\frac{1}{r}\frac{\partial(rv_r)}{\partial r}
++\frac{1}{r}\frac{\partial v_\theta}{\partial\theta}\\
+&=\frac{1}{r}\big[
+n^2r^{n-1}\cos(n\theta)
+-n^2r^{n-1}\cos(n\theta)
+\big]\\
+&=0.
+\end{aligned}
+$$
+
+The flow is incompressible and $\phi$ satisfies $\nabla^2\phi=0$. The divergence also supplies the compatibility condition for the stream function in the wedge.
+
+## 4. Find the gradient of the stream function and integrate
+
+Use the sign convention
+
+$$
+v_r=\frac{1}{r}\frac{\partial\psi}{\partial\theta},
+\qquad
+v_\theta=-\frac{\partial\psi}{\partial r}.
+$$
+
+The desired gradient is $\nabla\psi=-v_\theta\hat{\mathbf e}_r+v_r\hat{\mathbf e}_\theta$. Equivalently,
+
+$$
+d\psi=-v_\theta\,dr+r v_r\,d\theta.
+$$
+
+The two coefficients define a single $\psi$ because their cross derivatives agree. In fact, $\nabla\cdot\mathbf V=0$ gives $\partial_\theta(-v_\theta)=\partial_r(rv_r)$. The wedge interior is simply connected, so this compatibility condition gives a single-valued stream function there.
+
+Substitute the velocity components and integrate the radial equation at fixed $\theta$.
+
+$$
+\begin{aligned}
+\frac{\partial\psi}{\partial r}
+   &=-v_\theta=n r^{n-1}\sin(n\theta),\\
+\psi(r,\theta)&=r^n\sin(n\theta)+f(\theta).
+\end{aligned}
+$$
+
+Now differentiate with respect to $\theta$ and match the other velocity equation.
+
+$$
+\begin{aligned}
+\frac{\partial\psi}{\partial\theta}
+&=n r^n\cos(n\theta)+f'(\theta),\\
+rv_r&=n r^n\cos(n\theta).
+\end{aligned}
+$$
+
+Thus $f'(\theta)=0$. Set the additive constant to zero, which also gives $\psi(O)=0$ by continuity.
+
+$$
+\boxed{\psi(r,\theta)=r^n\sin(n\theta)}
+$$
+
+Both walls, $\theta=0$ and $\theta=\alpha$, have $\psi=0$ and $v_\theta=0$. This agrees with zero flow across either wall.
+
+## 5. Find the flow rate per unit depth across $CD$
+
+From $C$ to $D$, $r$ increases at fixed $\theta_0$. The unit tangent is $\hat{\mathbf e}_r$ and the right-hand normal is $\hat{\mathbf n}_{\rm right}=-\hat{\mathbf e}_\theta$, obtained by rotating the tangent clockwise by $90^\circ$. Along this radial segment, $ds=dr$. Taking the dot product with the normal gives $\mathbf V\cdot\hat{\mathbf n}_{\rm right}=-v_\theta$.
+
+$$
+\begin{aligned}
+q_{\rm right}
+&=\int_C^D\mathbf V\cdot\hat{\mathbf n}_{\rm right}\,ds\\
+&=\int_R^{2R}(-v_\theta)\,dr\\
+&=\int_R^{2R}\frac{\partial\psi}{\partial r}(r,\theta_0)\,dr\\
+&=\psi(D)-\psi(C)\\
+&=(2R)^n\sin(n\theta_0)-R^n\sin(n\theta_0).
+\end{aligned}
+$$
+
+Direct integration gives the same result since the integrand is $n r^{n-1}\sin(n\theta_0)$.
+
+$$
+\boxed{q_{\rm right}=(2^n-1)R^n\sin(n\theta_0)}
+$$
+
+For an interior cut, $0<n\theta_0<\pi$, so $q_{\rm right}>0$. Choosing the left-hand normal gives $-q_{\rm right}$. At $\theta_0=\pi/2$, the outward tangent points up and the right-hand normal points in the positive $x$ direction. In a dimensional problem, $q_{\rm right}$ has units of area per time, such as $\mathrm{m^2/s}$.
+
+## 6. Recover the practice problem across $OA$
+
+Set the radial endpoints to $0$ and $1$ and take $\theta=\pi/2$, as in the practice figure. This ray lies in the wedge when $\alpha\geq\pi/2$. Using $\psi(O)=0$,
+
+$$
+q_{\rm right,\,OA}
+=\psi(1,\pi/2)-\psi(O)
+=\boxed{\sin\left(\frac{n\pi}{2}\right)}.
+$$
+
+**Correction to the practice solution.** The angular factor in $v_\theta=-\partial\psi/\partial r$ is $\sin(n\theta)$. Differentiating the given potential introduces the factor $-n\sin(n\theta)$.
+
+**Reusable flux rule.** Along any smooth directed curve in the wedge, the clockwise rotation of $d\mathbf{x}$ gives $\hat{\mathbf n}_{\rm right}\,ds=\hat{\mathbf e}_r\,r\,d\theta-\hat{\mathbf e}_\theta\,dr$. Dotting with $\mathbf V$ yields $rv_r\,d\theta-v_\theta\,dr=d\psi$. Integrating gives $\psi(\text{end})-\psi(\text{start})$ for the signed rightward flux.
+
+
+---
+
+## Case 2 — Gravity-driven oil film on a vertical rod
+
+A stationary rod of radius $r_i$ is coated with a uniform oil film of outer radius $r_o>r_i$. The $z$ axis points downward, so $\mathbf g=g\mathbf e_z$. The oil is Newtonian with constant density $\rho$, dynamic viscosity $\mu$, and kinematic viscosity $\nu=\mu/\rho$. The surrounding air is at constant atmospheric pressure and exerts negligible tangential shear.
+
+### (a) Set the flow assumptions
+
+| Assumption | Mathematical consequence |
+| --- | --- |
+| Steady flow | $\partial/\partial t=0$ |
+| Axisymmetric film and flow | $\partial/\partial\theta=0$ |
+| Purely axial drainage in the uniform film | $u_r=u_\theta=0$ throughout the film |
+| Gravity acts down the rod | $g_r=g_\theta=0$ and $g_z=g$ |
+
+At this point, the axial velocity could be written $u_z(r,z)$. Continuity determines its $z$ dependence.
+
+### (b) Use continuity to obtain a fully developed profile
+
+Mass conservation states that local mass accumulation plus net outward mass flux is zero. In differential form,
+
+$$
+\frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\mathbf u)=0.
+$$
+
+For the incompressible oil, this gives $\nabla\cdot\mathbf u=0$. In cylindrical coordinates,
+
+$$
+0=
+\underbrace{\frac{1}{r}\frac{\partial(ru_r)}{\partial r}}_{u_r=0}
++\underbrace{\frac{1}{r}\frac{\partial u_\theta}{\partial\theta}}_{u_\theta=0}
++\frac{\partial u_z}{\partial z}.
+$$
+
+Therefore $\partial u_z/\partial z=0$ and $\boxed{\mathbf u=u_z(r)\mathbf e_z}$. A parcel moves downward at fixed $r$. At any given radius, its speed is the same at each height, while neighboring parcels at different radii can have different speeds.
+
+### (c) Reduce the cylindrical Navier–Stokes equations
+
+For a scalar component $f(r,\theta,z)$, define the cylindrical scalar Laplacian
+
+$$
+\mathcal L f=
+\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial f}{\partial r}\right)
++\frac{1}{r^2}\frac{\partial^2 f}{\partial\theta^2}
++\frac{\partial^2 f}{\partial z^2}.
+$$
+
+The radial and circumferential components of the **vector** viscous term have extra curvature terms because $\mathbf e_r$ and $\mathbf e_\theta$ vary with $\theta$. The axial basis vector $\mathbf e_z$ is constant, so the axial viscous term is simply $\nu\mathcal L u_z$.
+
+**Radial momentum.**
+
+$$
+\begin{aligned}
+\underbrace{\frac{\partial u_r}{\partial t}
++u_r\frac{\partial u_r}{\partial r}
++\frac{u_\theta}{r}\frac{\partial u_r}{\partial\theta}
++u_z\frac{\partial u_r}{\partial z}
+-\frac{u_\theta^2}{r}}_{0\ \text{since }u_r=u_\theta=0}
+&=-\frac{1}{\rho}\frac{\partial P}{\partial r}
++\underbrace{g_r}_{0}\\
+&\quad+\nu\underbrace{\left(\mathcal L u_r-\frac{u_r}{r^2}
+-\frac{2}{r^2}\frac{\partial u_\theta}{\partial\theta}\right)}_{0\ \text{since }u_r=u_\theta=0}.
+\end{aligned}
+$$
+
+Thus $\partial P/\partial r=0$. The pressure is uniform across the film thickness at each height.
+
+**Circumferential momentum.**
+
+$$
+\begin{aligned}
+\underbrace{\frac{\partial u_\theta}{\partial t}
++u_r\frac{\partial u_\theta}{\partial r}
++\frac{u_\theta}{r}\frac{\partial u_\theta}{\partial\theta}
++u_z\frac{\partial u_\theta}{\partial z}
++\frac{u_ru_\theta}{r}}_{0\ \text{since }u_r=u_\theta=0}
+&=-\frac{1}{\rho r}\frac{\partial P}{\partial\theta}
++\underbrace{g_\theta}_{0}\\
+&\quad+\nu\underbrace{\left(\mathcal L u_\theta-\frac{u_\theta}{r^2}
++\frac{2}{r^2}\frac{\partial u_r}{\partial\theta}\right)}_{0\ \text{since }u_r=u_\theta=0}.
+\end{aligned}
+$$
+
+Thus $\partial P/\partial\theta=0$. With the radial result, this gives $P=P(z)$.
+
+**Axial momentum.**
+
+$$
+\begin{aligned}
+&\underbrace{\frac{\partial u_z}{\partial t}}_{\text{steady}}
++\underbrace{u_r\frac{\partial u_z}{\partial r}}_{u_r=0}
++\underbrace{\frac{u_\theta}{r}\frac{\partial u_z}{\partial\theta}}_{u_\theta=0}
++\underbrace{u_z\frac{\partial u_z}{\partial z}}_{\text{fully developed}}\\
+&\quad =-\frac{1}{\rho}\frac{dP}{dz}+g+\nu\left[
+\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial u_z}{\partial r}\right)
++\underbrace{\frac{1}{r^2}\frac{\partial^2 u_z}{\partial\theta^2}}_{\text{axisymmetric}}
++\underbrace{\frac{\partial^2 u_z}{\partial z^2}}_{\text{fully developed}}
+\right].
+\end{aligned}
+$$
+
+Each underbraced term is zero. In particular, the radial convection term vanishes because $u_r=0$, even though $du_z/dr$ is generally nonzero. Viscosity transfers axial momentum between adjacent layers at different radii, so the radial viscous term survives.
+
+$$
+0=-\frac{1}{\rho}\frac{dP}{dz}
++g+\nu\frac{1}{r}\frac{d}{dr}\left(r\frac{du_z}{dr}\right).
+$$
+
+**Why the axial pressure gradient vanishes.** The free surface at $r_o$ is exposed to constant atmospheric pressure. With surface tension neglected, $P(r_o,z)=P_{\mathrm{atm}}$. If constant surface tension is included, the cylindrical interface has constant curvature, so it introduces a constant pressure jump and gives the same result for the gradient. Since pressure is uniform across the cross-section, its value at the interface fixes its value throughout the film at each height. Thus $dP/dz=0$. The fact that $u_z$ is fully developed gives $\partial u_z/\partial z=0$, while the interface pressure fixes $dP/dz$.
+
+The axial balance is now between downward gravity and viscous momentum transport.
+
+$$
+\boxed{\frac{1}{r}\frac{d}{dr}\left(r\frac{du_z}{dr}\right)=-\frac{g}{\nu}},
+\qquad r_i\le r\le r_o.
+$$
+
+### (d) Apply the boundary conditions and solve for $u_z(r)$
+
+#### 1. Translate the boundary conditions
+
+| Boundary | Physical condition | Equation |
+| --- | --- | --- |
+| Stationary rod, $r=r_i$ | No slip requires the oil at the rod to match the rod’s axial velocity. | $u_z(r_i)=0$ |
+| Oil–air interface, $r=r_o$ | The air exerts negligible tangential shear. | $\tau_{rz}(r_o)=\mu u_z'(r_o)=0$, so $u_z'(r_o)=0$ |
+
+For a Newtonian fluid, $\tau_{rz}=\mu(\partial u_z/\partial r+\partial u_r/\partial z)$. Here $u_r=0$ throughout the film, leaving $\tau_{rz}=\mu u_z'(r)$. The free-surface condition fixes the **slope** of the axial velocity profile and allows the surface oil to move downward.
+
+#### 2. Integrate once to find the slope
+
+Multiply both sides of the ODE by $r$, then integrate the derivative of the entire quantity $ru_z'(r)$.
+
+$$
+\begin{aligned}
+\frac{d}{dr}\left(r\frac{du_z}{dr}\right)&=-\frac{g}{\nu}r,\\
+r\frac{du_z}{dr}&=-\frac{g}{2\nu}r^2+C_1.
+\end{aligned}
+$$
+
+Apply $u_z'(r_o)=0$.
+
+$$
+r_o(0)=-\frac{g}{2\nu}r_o^2+C_1
+\quad\Longrightarrow\quad C_1=\frac{g r_o^2}{2\nu}.
+$$
+
+Substitute $C_1$ and divide by $r$.
+
+$$
+\boxed{\frac{du_z}{dr}=\frac{g}{2\nu}\left(\frac{r_o^2}{r}-r\right)}.
+$$
+
+#### 3. Integrate again to find the velocity
+
+Integrate from the rod at $r_i$ to the point of interest $r$. Use $s$ as the integration variable and apply $u_z(r_i)=0$.
+
+$$
+\begin{aligned}
+u_z(r)-u_z(r_i)
+&=\frac{g}{2\nu}\int_{r_i}^{r}\left(\frac{r_o^2}{s}-s\right)\,ds\\
+&=\frac{g}{2\nu}\left[r_o^2\ln s-\frac{s^2}{2}\right]_{s=r_i}^{s=r},\\[2pt]
+u_z(r)
+&=\boxed{\frac{g r_o^2}{2\nu}\ln\!\left(\frac{r}{r_i}\right)
+-\frac{g}{4\nu}\left(r^2-r_i^2\right)}.
+\end{aligned}
+$$
+
+The logarithm comes from integrating $1/s$, which appears when the first integrated equation is divided by $r$. Evaluating it at both radii gives the dimensionless argument $r/r_i$.
+
+#### 4. Check the profile
+
+- **At the rod** both velocity terms vanish, giving $u_z(r_i)=0$.
+- **At the free surface** $r_o^2/r_o-r_o=0$, giving $u_z'(r_o)=0$.
+- **Inside the film** $u_z'(r)=g(r_o^2-r^2)/(2\nu r)>0$ for $r_i<r<r_o$. The downward speed increases from zero at the rod to its maximum at the free surface, where the slope is flat.
+- **In the ODE** $ru_z'(r)=g(r_o^2-r^2)/(2\nu)$, so $(1/r)\,d(ru_z')/dr=-g/\nu$.
+
+
+
+---
+
+## Case 3 — Rain film on a windshield: Gravity versus wind shear
+
+Model the stationary windshield as a plane inclined at angle $\theta$ above horizontal. Take $+x$ **up the windshield** and $+y$ **away from the glass**. The glass is at $y=0$, and the water–air interface is at $y=h$. The film has constant thickness $h$, density $\rho$, and dynamic viscosity $\mu$, with $\nu=\mu/\rho$. Assume steady, two-dimensional, incompressible, fully developed flow. Gravity pulls the water downhill, while wind applies a uniform uphill shear stress $\tau$ at the free surface.
+
+The net flow per unit width is zero when
+
+$$
+\boxed{\tau_{\mathrm{crit}}=\frac{2}{3}\rho gh\sin\theta.}
+$$
+
+At this stress, **water near the surface moves uphill while water closer to the glass moves downhill**. Their contributions to the net flow cancel.
+
+### 1. Use continuity to find the direction of flow
+
+Let $u$ be the velocity along the slope and $v$ the velocity normal to it. Fully developed flow gives $\partial u/\partial x=0$. Incompressible continuity then gives
+
+$$
+\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0
+\quad\Longrightarrow\quad
+\frac{\partial v}{\partial y}=0.
+$$
+
+So $v$ is constant across the film at each $x$. The glass is impermeable, so $v(x,0)=0$ and therefore $v=0$ everywhere. The velocity is $\mathbf u=u(y)\mathbf e_x$.
+
+Both terms in the $x$ component of the **convective acceleration** vanish.
+
+$$
+\underbrace{u\frac{\partial u}{\partial x}}_{\partial u/\partial x=0}
++\underbrace{v\frac{\partial u}{\partial y}}_{v=0}
+=0.
+$$
+
+The first term vanishes because the profile is fully developed. The second vanishes because fluid parcels stay at a fixed $y$ as they move along the glass, even though $\partial u/\partial y$ is generally nonzero.
+
+### 2. Use the normal momentum equation to find pressure
+
+The components of gravity along the chosen axes are
+
+$$
+g_x=-g\sin\theta,\qquad g_y=-g\cos\theta.
+$$
+
+In the $y$-momentum equation, $v=0$ eliminates all acceleration and viscous terms involving $v$. The normal pressure gradient balances the normal component of gravity.
+
+$$
+0=-\frac{1}{\rho}\frac{\partial p}{\partial y}-g\cos\theta
+\quad\Longrightarrow\quad
+\frac{\partial p}{\partial y}=-\rho g\cos\theta.
+$$
+
+Integrate at fixed $x$ from the flat free surface, where $p(x,h)=p_{\mathrm{atm}}$, to the point $y$.
+
+$$
+\begin{aligned}
+p(x,y)-p_{\mathrm{atm}}&=\int_h^y-\rho g\cos\theta\,ds,\\
+p(x,y)&=\boxed{p_{\mathrm{atm}}+\rho g\cos\theta\,(h-y)}.
+\end{aligned}
+$$
+
+Pressure increases as you move from the free surface toward the glass. Since $h$ and $p_{\mathrm{atm}}$ are uniform along the slope, $\partial p/\partial x=0$.
+
+### 3. Use the along-slope momentum equation to find velocity
+
+The $x$-momentum equation is
+
+$$
+\frac{\partial u}{\partial t}
++u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}
+=-\frac{1}{\rho}\frac{\partial p}{\partial x}
+-g\sin\theta
++\nu\left(\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}\right).
+$$
+
+Steady flow eliminates the time derivative. The convective terms vanish by Step 1, the pressure gradient vanishes by Step 2, and fully developed flow eliminates $\partial^2u/\partial x^2$. The remaining balance is
+
+$$
+0=-g\sin\theta+\nu\frac{d^2u}{dy^2}.
+$$
+
+Apply the two boundary conditions.
+
+- **At the glass**, no slip gives $u(0)=0$.
+- **At the free surface**, the wind sets the tangential stress. Since $\tau_{xy}=\mu(\partial u/\partial y+\partial v/\partial x)$ and $v=0$, this gives $\mu u'(h)=\tau$. The rod film in Case 2 has zero imposed shear. Here the wind sets the free-surface slope to $\tau/\mu$.
+
+Integrate once and use the free-surface condition to fix the slope.
+
+$$
+u'(y)=\frac{g\sin\theta}{\nu}y+C_1,
+\qquad
+C_1=\frac{\tau}{\mu}-\frac{g\sin\theta}{\nu}h.
+$$
+
+Integrate again from $0$ to $y$ and apply $u(0)=0$.
+
+$$
+\boxed{
+u(y)=\underbrace{\frac{\tau}{\mu}y}_{\text{uphill contribution from wind}}
+-\underbrace{\frac{\rho g\sin\theta}{\mu}\left(hy-\frac{y^2}{2}\right)}_{\text{downhill contribution from gravity}},
+\qquad v=0.
+}
+$$
+
+### 4. Integrate across the film to find the net flow
+
+For unit windshield width, a strip of thickness $dy$ contributes $u(y)\,dy$. Take uphill flow as positive.
+
+$$
+\begin{aligned}
+q=\int_0^h u(y)\,dy
+&=\frac{\tau}{\mu}\frac{h^2}{2}
+-\frac{\rho g\sin\theta}{\mu}\left(\frac{h^3}{2}-\frac{h^3}{6}\right)\\
+&=\boxed{\frac{\tau h^2}{2\mu}-\frac{\rho g\sin\theta\,h^3}{3\mu}}.
+\end{aligned}
+$$
+
+Equivalently, $q=\dfrac{h^2}{2\mu}(\tau-\tau_{\mathrm{crit}})$. The net flow is uphill for $\tau>\tau_{\mathrm{crit}}$ and downhill for $\tau<\tau_{\mathrm{crit}}$.
+
+At the exact threshold, substitute $\tau=\tau_{\mathrm{crit}}$ into the velocity profile.
+
+$$
+u(y)=\frac{\rho g\sin\theta}{\mu}\,y\left(\frac y2-\frac h3\right).
+$$
+
+For an inclined windshield, the velocity changes direction at **$y=2h/3$**. The water moves downhill for $0<y<2h/3$ and uphill for $2h/3<y\le h$. The signed flow rates from those intervals cancel, even though the water is moving in both regions.
+
+
+
