@@ -2213,28 +2213,40 @@ u(y)=\underbrace{\frac{\tau}{\mu}y}_{\text{uphill contribution from wind}}
 }
 $$
 
-### 4. Integrate across the film to find the net flow
+4. Integrate across the film to find the net flow
 
-For unit windshield width, a strip of thickness $dy$ contributes $u(y)\,dy$. Take uphill flow as positive.
-
-$$
-\begin{aligned}
-q=\int_0^h u(y)\,dy
-&=\frac{\tau}{\mu}\frac{h^2}{2}
--\frac{\rho g\sin\theta}{\mu}\left(\frac{h^3}{2}-\frac{h^3}{6}\right)\\
-&=\boxed{\frac{\tau h^2}{2\mu}-\frac{\rho g\sin\theta\,h^3}{3\mu}}.
-\end{aligned}
-$$
-
-Equivalently, $q=\dfrac{h^2}{2\mu}(\tau-\tau_{\mathrm{crit}})$. The net flow is uphill for $\tau>\tau_{\mathrm{crit}}$ and downhill for $\tau<\tau_{\mathrm{crit}}$.
-
-At the exact threshold, substitute $\tau=\tau_{\mathrm{crit}}$ into the velocity profile.
+For unit windshield width, a thin strip contributes its local velocity times its thickness. Take uphill flow as positive.
 
 $$
-u(y)=\frac{\rho g\sin\theta}{\mu}\,y\left(\frac y2-\frac h3\right).
+q=\int_0^h u(y)\mathrm{d}y
+=\frac{\tau}{\mu}\frac{h^2}{2}
+-\frac{\rho g\sin(\theta)}{\mu}
+\left(\frac{h^3}{2}-\frac{h^3}{6}\right)
+=\frac{\tau h^2}{2\mu}
+-\frac{\rho g h^3\sin(\theta)}{3\mu}.
 $$
 
-For an inclined windshield, the velocity changes direction at **$y=2h/3$**. The water moves downhill for $0<y<2h/3$ and uphill for $2h/3<y\le h$. The signed flow rates from those intervals cancel, even though the water is moving in both regions.
+Factoring the result gives the critical wind shear for zero net flow.
 
+$$
+q=\frac{h^2}{2\mu}\left(\tau-\tau_{\mathrm{crit}}\right),
+\qquad\tau_{\mathrm{crit}}=\frac{2}{3}\rho g h\sin(\theta).
+$$
 
+The net flow is uphill when the wind shear exceeds the critical value, downhill when it falls below it, and zero at the threshold.
+
+Substituting the critical shear into the velocity profile gives
+
+$$
+u(y)=\frac{\rho g\sin(\theta)}{\mu}
+y\left(\frac{y}{2}-\frac{h}{3}\right).
+$$
+
+For an inclined windshield, the velocity is zero at the glass and changes direction at
+
+$$
+y=\frac{2h}{3}.
+$$
+
+Water moves downhill between the glass and this height, and uphill above it through the free surface. The two signed flow rates cancel.
 
