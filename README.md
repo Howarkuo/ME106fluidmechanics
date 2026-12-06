@@ -1966,7 +1966,6 @@ $$
 Therefore $\partial u_z/\partial z=0$ and $\boxed{\mathbf u=u_z(r)\mathbf e_z}$. A parcel moves downward at fixed $r$. At any given radius, its speed is the same at each height, while neighboring parcels at different radii can have different speeds.
 
 ### (c) Reduce the cylindrical Navier–Stokes equations
-<img width="1332" height="1558" alt="image" src="https://github.com/user-attachments/assets/d98d578d-28bd-49ce-b100-a0f7942967eb" />
 
 
 For a scalar component $f(r,\theta,z)$, define the cylindrical scalar Laplacian
@@ -2112,6 +2111,7 @@ The logarithm comes from integrating $1/s$, which appears when the first integra
 ---
 
 ## Case 3 — Rain film on a windshield: Gravity versus wind shear
+<img width="1332" height="1558" alt="image" src="https://github.com/user-attachments/assets/d98d578d-28bd-49ce-b100-a0f7942967eb" />
 
 Model the stationary windshield as a plane inclined at angle $\theta$ above horizontal. Take $+x$ **up the windshield** and $+y$ **away from the glass**. The glass is at $y=0$, and the water–air interface is at $y=h$. The film has constant thickness $h$, density $\rho$, and dynamic viscosity $\mu$, with $\nu=\mu/\rho$. Assume steady, two-dimensional, incompressible, fully developed flow. Gravity pulls the water downhill, while wind applies a uniform uphill shear stress $\tau$ at the free surface.
 
@@ -2218,35 +2218,29 @@ $$
 For unit windshield width, a thin strip contributes its local velocity times its thickness. Take uphill flow as positive.
 
 $$
-q=\int_0^h u(y)\mathrm{d}y
-=\frac{\tau}{\mu}\frac{h^2}{2}
--\frac{\rho g\sin(\theta)}{\mu}
-\left(\frac{h^3}{2}-\frac{h^3}{6}\right)
-=\frac{\tau h^2}{2\mu}
--\frac{\rho g h^3\sin(\theta)}{3\mu}.
+q=\int_0^h u(y)\,\mathrm{d}y=\frac{\tau}{\mu}\frac{h^2}{2} -\frac{\rho g\sin(\theta)}{\mu} \left(\frac{h^3}{2}-\frac{h^3}{6}\right) =\frac{\tau h^2}{2\mu} -\frac{\rho g h^3\sin(\theta)}{3\mu}.
 $$
 
-Factoring the result gives the critical wind shear for zero net flow.
+Factoring the result gives the critical wind shear for zero net flow.\
+
+
+The net flow is uphill when the wind shear exceeds the critical value,
+downhill when it falls below it, and zero at the threshold.
+
+Substituting the critical shear into the velocity profile gives\
 
 $$
-q=\frac{h^2}{2\mu}\left(\tau-\tau_{\mathrm{crit}}\right),
-\qquad\tau_{\mathrm{crit}}=\frac{2}{3}\rho g h\sin(\theta).
-$$
-
-The net flow is uphill when the wind shear exceeds the critical value, downhill when it falls below it, and zero at the threshold.
-
-Substituting the critical shear into the velocity profile gives
-
-$$
-u(y)=\frac{\rho g\sin(\theta)}{\mu}
-y\left(\frac{y}{2}-\frac{h}{3}\right).
+u(y) = \frac{\rho g\sin(\theta)}{\mu}y\left(\frac{y}{2} - \frac{h}{3}\right).
 $$
 
 For an inclined windshield, the velocity is zero at the glass and changes direction at
 
 $$
-y=\frac{2h}{3}.
+y = \frac{2h}{3}.
 $$
 
 Water moves downhill between the glass and this height, and uphill above it through the free surface. The two signed flow rates cancel.
 
+$$
+q = \frac{h^2}{2\mu}\left(\tau - \tau_{\mathrm{crit}}\right), \qquad \tau_{\mathrm{crit}} = \frac{2}{3}\rho g h\sin(\theta).
+$$
