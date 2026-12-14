@@ -83,6 +83,12 @@ $$T_{\text{total}} = T_{\text{side}} + T_{\text{bottom}} = 2\pi \mu \Omega R_i^3
 ---
 
 ## W2 , W3 Fluid statics and Elementart Fluid Dynamics
+
+## Hydrostatic Force on a plane surface
+
+<img width="529" height="447" alt="Screenshot 2026-12-13 at 6 10 07 PM" src="https://github.com/user-attachments/assets/1be66bf0-6032-45b6-88d0-861ea9a3bb47" />
+
+
 ## Fluid Statics - Pressure variation in a fluid at rest  / Bernoulli Equation : Derivation of streamline and normal components of the momentum equation 
 ## Look out for direction: the pressure force direction is opposite to delta P , the coordinate z has opposite direction than gravity 
 $${-\nabla P+\rho\mathbf g=\rho\mathbf a}$$
