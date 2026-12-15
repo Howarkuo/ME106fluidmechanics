@@ -122,16 +122,6 @@ $${\rho\left[\frac{\partial\mathbf V}{\partial t}+(\mathbf V\cdot\nabla)\mathbf 
 ![Page09.png](Page09.png)
 ![Page10.png](Page10.png)
 
-
-## Ch3-5 . Control Volume (integral) Analysis: Reynod Transport Theorem, Conservation of Mass(Continuity), Conservation of Momentum (linearity) and angular momentum for fixed or moving control volume
-## Differential Analysis of Fluid Flow: Kinematics (velocity field, acceleration, vorticity/rotation), conservation of mass, Navier–Stokes equations, and stream functions.
-## Dimensional Analysis & Similitude: Buckingham Pi theorem, dimensionless groups (Reynolds, Froude, Mach, Euler numbers), and scaling/modeling laws.
-## Internal Flow (Pipes & Ducts): Laminar vs. turbulent flow, Moody chart, head loss (major and minor losses), and pipe networks.
-## External Flow & Boundary Layers: Boundary-layer thickness, skin friction, flow over flat plates, drag and lift on bluff bodies and airfoils, and flow separation.
-
-
-
-
 ### HW2: Pressure at a pt, pressure field equation , pressure variation in a fluid a rest incompress v.s compress , manometry (piezometer, u-tube, inclined tube) , hydrostatic forece on a plane surface , pressure prism , buoyancy , flotation and stability 
 - Known Manometer  Open surface with atomospheric pressure to derive connected piston pressure and force
 - Question 2: If replace the constant density  by the pressure-dependent density, how to solve new Bernouli balance equation? > replace density into  conservation of momentum equation in the inviscid fluid before integration
@@ -2257,3 +2247,15 @@ Water moves downhill between the glass and this height, and uphill above it thro
 $$
 q = \frac{h^2}{2\mu}\left(\tau - \tau_{\mathrm{crit}}\right), \qquad \tau_{\mathrm{crit}} = \frac{2}{3}\rho g h\sin(\theta).
 $$
+
+
+## Ch3-5 . Control Volume (integral) Analysis: Reynod Transport Theorem, Conservation of Mass(Continuity), Conservation of Momentum (linearity) and angular momentum for fixed or moving control volume
+## Differential Analysis of Fluid Flow: Kinematics (velocity field, acceleration, vorticity/rotation), conservation of mass, Navier–Stokes equations, and stream functions.
+## Dimensional Analysis & Similitude: Buckingham Pi theorem, dimensionless groups (Reynolds, Froude, Mach, Euler numbers), and scaling/modeling laws.
+## Internal Flow (Pipes & Ducts): Laminar vs. turbulent flow, Moody chart, head loss (major and minor losses), and pipe networks.
+## External Flow & Boundary Layers: Boundary-layer thickness, skin friction, flow over flat plates, drag and lift on bluff bodies and airfoils, and flow separation.
+
+<img width="610" height="426" alt="Screenshot 2026-12-15 at 11 19 04 AM" src="https://github.com/user-attachments/assets/43168c1e-db5b-4025-983e-19641afca6ea" />
+<img width="664" height="497" alt="Screenshot 2026-12-15 at 11 18 48 AM" src="https://github.com/user-attachments/assets/e103ed43-08ba-457f-9c4f-12efe35e05d7" />
+<img width="647" height="385" alt="Screenshot 2026-12-15 at 11 18 38 AM" src="https://github.com/user-attachments/assets/b9a6c156-21f1-4371-ace9-77d1bb826843" />
+
