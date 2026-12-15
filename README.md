@@ -123,6 +123,13 @@ $${\rho\left[\frac{\partial\mathbf V}{\partial t}+(\mathbf V\cdot\nabla)\mathbf 
 ![Page10.png](Page10.png)
 
 
+## Ch3-5 . Control Volume (integral) Analysis: Reynod Transport Theorem, Conservation of Mass(Continuity), Conservation of Momentum (linearity) and angular momentum for fixed or moving control volume
+## Differential Analysis of Fluid Flow: Kinematics (velocity field, acceleration, vorticity/rotation), conservation of mass, Navier–Stokes equations, and stream functions.
+## Dimensional Analysis & Similitude: Buckingham Pi theorem, dimensionless groups (Reynolds, Froude, Mach, Euler numbers), and scaling/modeling laws.
+## Internal Flow (Pipes & Ducts): Laminar vs. turbulent flow, Moody chart, head loss (major and minor losses), and pipe networks.
+## External Flow & Boundary Layers: Boundary-layer thickness, skin friction, flow over flat plates, drag and lift on bluff bodies and airfoils, and flow separation.
+
+
 
 
 ### HW2: Pressure at a pt, pressure field equation , pressure variation in a fluid a rest incompress v.s compress , manometry (piezometer, u-tube, inclined tube) , hydrostatic forece on a plane surface , pressure prism , buoyancy , flotation and stability 
