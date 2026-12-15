@@ -2261,4 +2261,12 @@ $$
 <img width="663" height="324" alt="Screenshot 2026-12-15 at 11 52 03 AM" src="https://github.com/user-attachments/assets/77b21077-1461-43d6-86e3-2a540cbfa46f" />
 <img width="630" height="539" alt="Screenshot 2026-12-15 at 11 51 51 AM" src="https://github.com/user-attachments/assets/676bc05c-c373-43b0-8970-9cdd85268c02" />
 
+### General solving procedure for moving control volume problems
+1. Identify whether the control volume is moving
+2. Conservation of mass
+3. Apply bernouli for velocity
+4. Conservation of momentum of Sum of force
+5. Apply Newton's third law
+6. Optimize Power 
+
 
