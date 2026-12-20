@@ -2262,6 +2262,7 @@ $$
 <img width="630" height="539" alt="Screenshot 2026-12-15 at 11 51 51 AM" src="https://github.com/user-attachments/assets/676bc05c-c373-43b0-8970-9cdd85268c02" />
 <img width="634" height="731" alt="Screenshot 2026-12-15 at 2 09 30 PM" src="https://github.com/user-attachments/assets/393426f2-da76-46ff-bb60-11bad8d87b04" />
 <img width="832" height="589" alt="Screenshot 2026-12-19 at 6 22 36 PM" src="https://github.com/user-attachments/assets/4df92812-c496-4eb1-830e-c73fd7903a44" />
+<img width="820" height="517" alt="Screenshot 2026-12-19 at 6 23 14 PM" src="https://github.com/user-attachments/assets/10a82d8e-fd16-4be9-ae09-023315eaf6be" />
 
 
 
